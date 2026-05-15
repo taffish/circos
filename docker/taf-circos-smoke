@@ -1,0 +1,60 @@
+#!/bin/sh
+set -eu
+
+work="${TMPDIR:-/tmp}/taf-circos-smoke-$$"
+mkdir -p "$work"
+cd "$work"
+
+cat > karyotype.txt <<'EOF'
+chr - chr1 chr1 0 1000000 red
+chr - chr2 chr2 0 750000 blue
+EOF
+
+cat > circos.conf <<'EOF'
+karyotype = karyotype.txt
+chromosomes_units = 1000
+
+<ideogram>
+<spacing>
+default = 0.02r
+</spacing>
+radius           = 0.82r
+thickness        = 20p
+fill             = yes
+stroke_color     = black
+stroke_thickness = 1p
+show_label       = yes
+label_font       = default
+label_radius     = dims(ideogram,radius_outer) + 0.06r
+label_size       = 20p
+</ideogram>
+
+<ticks>
+show_ticks       = yes
+show_tick_labels = yes
+radius           = dims(ideogram,radius_outer)
+<tick>
+spacing          = 250u
+size             = 6p
+thickness        = 1p
+color            = black
+show_label       = yes
+label_size       = 14p
+label_offset     = 4p
+format           = %d
+</tick>
+</ticks>
+
+<image>
+<<include /opt/circos/etc/image.conf>>
+</image>
+
+<<include /opt/circos/etc/colors_fonts_patterns.conf>>
+<<include /opt/circos/etc/housekeeping.conf>>
+EOF
+
+circos -conf circos.conf -silent
+test -s circos.png
+test -s circos.svg
+
+printf '%s\n' "$work/circos.png"

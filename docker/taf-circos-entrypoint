@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -eq 0 ]; then
+  cat <<'EOF'
+taf-circos wraps the Circos command-line plotting engine.
+
+Common commands:
+  taf-circos circos -conf circos.conf
+  taf-circos -conf circos.conf
+  taf-circos circos -modules
+  taf-circos -- --version
+  taf-circos gddiag
+  taf-circos list.modules
+  taf-circos test.modules
+
+Bundled core distribution:
+  /opt/circos
+
+Bundled example:
+  /opt/circos/example
+EOF
+  exit 0
+fi
+
+case "$1" in
+  --version)
+    exec circos -v
+    ;;
+  --modules)
+    exec circos -modules
+    ;;
+  -*)
+    exec circos "$@"
+    ;;
+  *)
+    exec "$@"
+    ;;
+esac

@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/circos:0.69-10-r1>
+taf-circos-entrypoint ::*ARGV*::
