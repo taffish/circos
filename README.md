@@ -1,34 +1,33 @@
-# taf-circos
+# Circos
 
-TAFFISH wrapper for [Circos](https://circos.ca/), the classic command-line
-engine for publication-quality circular visualization of genomic and relational
-data.
+Circos draws circular plots of genomic features and other relational data.
 
-This repository packages upstream Circos 0.69-10 as a TAFFISH tool app. It
-downloads the official core distribution from circos.ca, installs the required
-Perl/GD runtime environment in a Debian 12 container image, and exposes Circos
-through the versioned `taf-circos` command.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `circos` · `0.69-10-r1` · [Upstream](https://circos.ca/) · [TAFFISH Hub](https://taffish.github.io/en/apps/circos/0.69-10-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install circos
-```
-
-Install the exact release:
-
-```sh
 taf install circos 0.69-10-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Use `circos.conf` with PNG output enabled. Keep the referenced karyotype, data files and configuration includes visible to the container.
 
 ```sh
-taf install --from .
+taf-circos-v0.69-10-r1 circos -conf circos.conf -outputdir . -outputfile plot.png
 ```
+
+Open `plot.png` in the working directory and check the tracks against the configuration.
 
 ## Usage
 
@@ -111,7 +110,62 @@ Common global includes are available at:
 /opt/circos/etc/image.conf
 ```
 
-## Scope
+### TAFFISH help
+
+```sh
+taf-circos-v0.69-10-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/circos/0.69-10-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Relative paths in the configuration can refer to karyotypes, links, plots and included files. Keep them under the working directory or use absolute paths visible inside the container. Save PNG or SVG figures to a mounted location.
+
+## Technical Details
+
+Release: [v0.69-10-r1](https://github.com/taffish/circos/tree/v0.69-10-r1) · [Package manifest](https://github.com/taffish/circos/blob/493d8cd48436f8e134fbd0ee3ed4e995914b3124/taffish.toml) · Image: `ghcr.io/taffish/circos:0.69-10-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [Circos](https://circos.ca/), the classic command-line
+engine for publication-quality circular visualization of genomic and relational
+data.
+
+This repository packages upstream Circos 0.69-10 as a TAFFISH tool app. It
+downloads the official core distribution from circos.ca, installs the required
+Perl/GD runtime environment in a Debian 12 container image, and exposes Circos
+through the versioned `taf-circos` command.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install circos
+```
+
+Install the exact release:
+
+```sh
+taf install circos 0.69-10-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Scope</summary>
 
 This app is a focused Circos core environment. It includes the official Circos
 core distribution, the main `circos` command, the diagnostic helper commands
@@ -129,7 +183,10 @@ mirror, but its public README and tags correspond to the 0.52 era. This app
 therefore uses the official current circos.ca core archive for version 0.69-10
 instead of building from that stale mirror.
 
-## Package
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: circos
@@ -139,7 +196,10 @@ kind: tool
 image: ghcr.io/taffish/circos:0.69-10-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads the official `circos-0.69-10.tgz` archive from
@@ -195,18 +255,10 @@ image exposes the expected command surface, reports the pinned upstream
 version, has the required Perl module environment, and can render a minimal
 plot.
 
-## Upstream
+</details>
 
-- Project: Circos
-- Homepage: <https://circos.ca/>
-- Download: <https://circos.ca/software/download/circos/>
-- Archive: <https://circos.ca/distribution/circos-0.69-10.tgz>
-- Historical source mirror: <https://github.com/vigsterkr/circos>
-- Upstream license: GPL-3.0
-- Primary citation: Krzywinski et al. 2009,
-  doi:10.1101/gr.092759.109, PMID:19541911
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -221,6 +273,31 @@ docker run --rm ghcr.io/taffish/circos:0.69-10-r1 circos -modules
 docker run --rm ghcr.io/taffish/circos:0.69-10-r1 taf-circos-smoke
 ```
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0.
+
+### Upstream
+
+- Project: Circos
+- Homepage: <https://circos.ca/>
+- Download: <https://circos.ca/software/download/circos/>
+- Archive: <https://circos.ca/distribution/circos-0.69-10.tgz>
+- Historical source mirror: <https://github.com/vigsterkr/circos>
+- Upstream license: GPL-3.0
+- Primary citation: Krzywinski et al. 2009,
+  doi:10.1101/gr.092759.109, PMID:19541911
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. Upstream Circos is
 distributed under GPL-3.0, and third-party runtime components are distributed
 under their own upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
