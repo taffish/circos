@@ -8,6 +8,10 @@ Circos draws circular plots of genomic features and other relational data.
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**Circos 0.69-10** includes the core command-line distribution, fonts, configuration files and an example. Select `circos` after the launcher for circular plots or `gddiag` for a graphics check. The `list.modules` and `test.modules` helpers cover Perl module diagnostics. The separate Circos tools and tutorial archives are excluded.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
