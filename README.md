@@ -2,9 +2,14 @@
 
 Circos draws circular plots of genomic features and other relational data.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Circos is developed by the [Circos project](https://circos.ca/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `circos` · `0.69-10-r1` · [Upstream](https://circos.ca/) · [TAFFISH Hub](https://taffish.github.io/en/apps/circos/0.69-10-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `circos` · `0.69-10-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/circos/0.69-10-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/circos) and [GHCR](https://github.com/taffish/circos/pkgs/container/circos).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
